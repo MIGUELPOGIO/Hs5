@@ -1,5 +1,9 @@
 import './Location.css'
 
+const ADDRESS_QUERY = 'Congressional Rd, Burol Main, Dasmariñas, Cavite, Philippines'
+const MAPS_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_QUERY)}&output=embed`
+const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_QUERY)}`
+
 export default function Location() {
   return (
     <section id="find-us" className="location">
@@ -7,27 +11,26 @@ export default function Location() {
         <p className="label__kicker">SHIP TO / VISIT</p>
         <h2>Find us</h2>
 
-        {/* TODO: replace with the real address from the TikTok bio/videos */}
         <address>
-          123 Main Street
+          Congressional Rd, Burol Main
           <br />
-          Your City, ST 00000
+          Dasmariñas, Cavite
         </address>
 
         <dl className="label__hours">
           <div>
-            <dt>MON&ndash;FRI</dt>
-            <dd>8:00&ndash;23:00</dd>
+            <dt>PHONE</dt>
+            <dd>+63 46 230 2015</dd>
           </div>
           <div>
-            <dt>SAT&ndash;SUN</dt>
-            <dd>9:00&ndash;23:00</dd>
+            <dt>EMAIL</dt>
+            <dd>hs5koreanstore@gmail.com</dd>
           </div>
         </dl>
 
         <a
           className="btn btn--primary"
-          href="https://maps.google.com/?q=123+Main+Street"
+          href={MAPS_DIRECTIONS_URL}
           target="_blank"
           rel="noreferrer"
         >
@@ -36,13 +39,9 @@ export default function Location() {
       </div>
 
       <div className="location__map">
-        {/*
-          TODO: Go to Google Maps, search the store's real address, click Share > Embed a
-          map, and paste the src URL it gives you into this iframe's src attribute.
-        */}
         <iframe
           title="HS5 Korean Store location"
-          src="https://www.google.com/maps?q=123+Main+Street&output=embed"
+          src={MAPS_EMBED_SRC}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
