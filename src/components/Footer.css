@@ -1,0 +1,42 @@
+.site-footer {
+  background: var(--paper);
+  padding-top: 0.5rem;
+}
+
+.site-footer__cut {
+  border-top: 2px dashed var(--line);
+  position: relative;
+  text-align: center;
+}
+
+.site-footer__cut span {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  padding: 0 0.6rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.site-footer__row {
+  background: var(--ink);
+  color: var(--paper-dim);
+  padding: 1.6rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  font-family: var(--font-mono);
+}
+
+.site-footer__row a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.site-footer__row a:hover {
+  text-decoration: underline;
+}

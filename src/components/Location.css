@@ -1,0 +1,83 @@
+.location {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.label {
+  border: 2px solid var(--ink);
+  padding: 1.75rem;
+  position: relative;
+}
+
+.label::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--line);
+  pointer-events: none;
+}
+
+.label__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--orange-deep);
+  margin-bottom: 0.6rem;
+}
+
+.location h2 {
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  color: var(--ink);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.location address {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 1.6rem;
+}
+
+.label__hours {
+  margin: 0 0 1.8rem;
+  font-family: var(--font-mono);
+}
+
+.label__hours div {
+  display: flex;
+  justify-content: space-between;
+  max-width: 260px;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.label__hours dt,
+.label__hours dd {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.label__hours dt {
+  font-weight: 600;
+}
+
+.location__map {
+  border: 2px solid var(--ink);
+  aspect-ratio: 4 / 3;
+}
+
+.location__map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 800px) {
+  .location {
+    grid-template-columns: 1fr;
+  }
+}
