@@ -13,11 +13,6 @@
 .btn--light:hover { background:#ffb18c; }
 .hero__link { color:#fff8ef; font-size:.78rem; font-weight:800; letter-spacing:.1em; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.7); padding-bottom:7px; }
 .hero__side-note { position:absolute; right:24px; bottom:24px; writing-mode:vertical-rl; font-size:.58rem; font-weight:800; letter-spacing:.16em; }
-.hero__photo-controls { position:absolute; bottom:18px; left:clamp(24px,7vw,100px); display:flex; align-items:center; gap:6px; padding:3px; border-radius:8px; background:#2a160f; }
-.hero__photo-controls button { min-width:44px; min-height:44px; padding:0 10px; border:0; border-radius:5px; color:#fff8ef; background:transparent; font:inherit; font-weight:700; cursor:pointer; }
-.hero__photo-controls button:hover { background:#533024; }
-.hero__photo-controls button:focus-visible { outline:2px solid #ffb18c; outline-offset:-3px; }
-.hero__photo-controls span { font-size:.75rem; font-variant-numeric:tabular-nums; }
 @media(prefers-reduced-motion:reduce) { .hero__image > img { transition:none; } }
 .hero__ticker { display:flex; overflow:hidden; white-space:nowrap; gap:50px; padding:17px 0; color:var(--orange-dark); font-size:.65rem; font-weight:900; letter-spacing:.19em; }
 @media(max-width:700px) { .hero { padding:12px 12px 0; } .hero__image { height:76vh; min-height:570px; } .hero__content { left:24px; right:24px; } .hero h1 { font-size:clamp(4.2rem,17vw,6.5rem); } .hero__side-note { right:12px; bottom:12px; } }
