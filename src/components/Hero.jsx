@@ -8,8 +8,6 @@ export default function Hero() {
   const [activePhoto, setActivePhoto] = useState(0)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
     const timer = window.setInterval(() => {
       setActivePhoto(current => (current + 1) % PHOTOS.length)
     }, SLIDE_DURATION)
@@ -25,7 +23,7 @@ export default function Hero() {
             className={index === activePhoto ? 'is-active' : undefined}
             src={`${import.meta.env.BASE_URL}images/${photo}`}
             alt=""
-            loading={index === 0 ? 'eager' : 'lazy'}
+            loading="eager"
           />
         ))}
         <div className="hero__shade" />
