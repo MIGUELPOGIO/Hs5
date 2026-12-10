@@ -1,0 +1,50 @@
+.discovery { padding-top: 92px; padding-bottom: 105px; }
+.discovery__topline { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.discovery__topline p { margin:0; }
+.discovery__edition { color:var(--muted); font:700 .62rem 'DM Sans',sans-serif; letter-spacing:.14em; }
+.discovery__heading { display:flex; align-items:end; justify-content:space-between; gap:36px; margin:22px 0 36px; }
+.discovery__heading h2 { margin:0; font-size:clamp(3.3rem,7vw,6.1rem); letter-spacing:-.085em; }
+.discovery__heading h2 em { color:var(--orange); font-style:normal; }
+.discovery__heading > p { max-width:350px; margin:0 0 8px; color:var(--muted); line-height:1.85; }
+.discovery__toolbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:22px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.discovery__search { display:flex; align-items:center; gap:10px; width:min(460px,100%); }
+.discovery__search > span { color:var(--orange-dark); font-size:1.5rem; line-height:1; }
+.discovery__search input { width:100%; border:0; outline:0; background:transparent; color:var(--ink); font:500 .88rem 'DM Sans',sans-serif; }
+.discovery__search input::placeholder { color:#9b887c; }
+.discovery__search button { border:0; background:transparent; color:var(--muted); font-size:1.35rem; }
+.discovery__count { color:var(--muted); font-size:.62rem; font-weight:800; letter-spacing:.13em; white-space:nowrap; }
+.discovery__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 22px; }
+.find-card { min-width:0; animation:find-in .4s ease both; animation-delay:calc(var(--card-index) * 45ms); }
+@keyframes find-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.find-card__image { position:relative; display:block; width:100%; padding:0; overflow:hidden; border:0; aspect-ratio:1.12/1; background:#e7c6ad; text-align:left; cursor:pointer; }
+.find-card__image::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(32,17,10,.18),transparent 34%,rgba(32,17,10,.12)); pointer-events:none; }
+.find-card__image img { width:100%; height:100%; object-fit:cover; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+.find-card:hover .find-card__image img { transform:scale(1.045); }
+.find-card__number { position:absolute; z-index:1; top:14px; left:14px; padding:8px 11px; border-radius:99px; color:var(--ink); background:var(--cream-2); font-size:.6rem; font-weight:800; letter-spacing:.12em; }
+.find-card__open { position:absolute; z-index:1; right:14px; bottom:14px; padding:9px 12px; color:var(--cream-2); background:var(--orange); font-size:.6rem; font-weight:800; letter-spacing:.12em; }
+.find-card__details { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 2px 13px; border-bottom:1px solid var(--line); }
+.find-card__details p { margin:0 0 5px; color:var(--orange-dark); font-size:.58rem; font-weight:800; letter-spacing:.14em; }
+.find-card__details h3 { margin:0; font-size:1.45rem; }
+.find-card__details > button { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; color:var(--ink); background:transparent; font-size:1rem; }
+.discovery__bottom { display:flex; justify-content:space-between; gap:18px; margin-top:34px; color:var(--muted); font-size:.62rem; font-weight:800; letter-spacing:.12em; }
+.discovery__bottom a { color:var(--orange-dark); text-decoration:none; }
+.discovery__empty { display:grid; justify-items:center; gap:10px; padding:55px 20px; border:1px dashed var(--line); text-align:center; }
+.discovery__empty > span { color:var(--orange); font-size:2rem; }
+.discovery__empty h3,.discovery__empty p { margin:0; }
+.discovery__empty p { color:var(--muted); }
+.find-modal { position:fixed; z-index:100; inset:0; display:grid; place-items:center; padding:22px; background:rgba(28,16,11,.68); backdrop-filter:blur(5px); }
+.find-modal__panel { position:relative; display:grid; grid-template-columns:1fr 1fr; width:min(780px,100%); overflow:hidden; border-radius:8px; background:var(--cream-2); box-shadow:0 25px 80px rgba(0,0,0,.25); }
+.find-modal__panel > img { width:100%; height:100%; min-height:330px; object-fit:cover; }
+.find-modal__copy { align-self:center; padding:clamp(24px,5vw,48px); }
+.find-modal__copy h3 { margin:12px 0; font-size:clamp(2.5rem,5vw,4rem); }
+.find-modal__copy > p:not(.section-kicker) { color:var(--muted); line-height:1.8; }
+.find-modal__close { position:absolute; z-index:2; top:12px; right:12px; display:grid; place-items:center; width:38px; height:38px; border:0; border-radius:50%; color:var(--ink); background:var(--cream-2); font-size:1.5rem; }
+@media(max-width:800px) { .discovery__heading { align-items:start; flex-direction:column; gap:16px; } .discovery__heading > p { max-width:520px; } .discovery__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; } }
+@media(max-width:520px) { .discovery__topline { align-items:flex-start; flex-direction:column; gap:6px; } .discovery__toolbar { align-items:flex-start; flex-direction:column; } .discovery__grid { grid-template-columns:1fr; } .find-card__image { aspect-ratio:1.25/1; } .discovery__bottom { flex-direction:column; } .find-modal__panel { grid-template-columns:1fr; max-height:90vh; overflow-y:auto; } .find-modal__panel > img { height:230px; min-height:0; } }
+@media(prefers-reduced-motion:reduce) { .find-card { animation:none; } .find-card__image img { transition:none; } }
+
+.discovery__filters { display:flex; flex-wrap:wrap; gap:9px; margin:18px 0 28px; }
+.discovery__filters button { border:1px solid var(--line); border-radius:999px; padding:9px 17px; color:var(--ink); background:transparent; font-size:.76rem; font-weight:800; transition:.2s; }
+.discovery__filters button:hover,.discovery__filters button.is-active { color:#fff8ef; background:var(--orange); border-color:var(--orange); }
+.find-card__price { color:var(--orange-dark); font-size:.75rem; font-weight:900; white-space:nowrap; }
+.find-modal__note { color:var(--muted); font-size:.78rem; }
