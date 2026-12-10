@@ -7,7 +7,6 @@
 .about__big-type { margin-top: 65px; font: 700 clamp(2.5rem,5vw,4.5rem)/.9 var(--display); letter-spacing: -.09em; }
 .about__big-type em { color: var(--orange); font-style: normal; }
 .about__image-card p { margin: 20px 0 0; color: var(--orange-dark); font-size: 1.2rem; }
-.about__sun { position: absolute; z-index: 1; top: 0; right: 9%; color: #f7cda9; font-size: 5rem; }
 .about__vertical { position: absolute; left: 0; bottom: 22px; writing-mode: vertical-rl; font-size: .57rem; font-weight: 800; letter-spacing: .16em; }
 .about__copy .section-kicker { color: #ffcfad; }
 .about__copy h2 { margin: 20px 0 24px; font-size: clamp(3.3rem,6vw,5.5rem); letter-spacing: -.08em; }

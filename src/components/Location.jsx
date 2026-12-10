@@ -16,7 +16,7 @@ export default function Location() {
           <div><span>GIVE US A CALL</span><a href="tel:+63462302015">+63 46 230 2015</a></div>
           <div><span>SAY HELLO</span><a href="mailto:hs5koreanstore@gmail.com">hs5koreanstore@gmail.com</a></div>
         </div>
-        <a className="btn btn--primary" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noreferrer">Get directions <span>↗</span></a>
+        <a className="btn btn--primary" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noreferrer">Get directions</a>
       </div>
       <div className="location__map">
         <iframe title="Map showing HS5 Korean Store location" src={MAPS_EMBED_SRC} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

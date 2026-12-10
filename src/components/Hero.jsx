@@ -32,13 +32,16 @@ export default function Hero() {
           <h1>BUILD YOUR<br/><em>moment.</em></h1>
           <p>Good food. Little discoveries. A place to make an ordinary day feel a little more Korean.</p>
           <div className="hero__actions">
-            <a className="btn btn--light" href="#discover">DISCOVER HS5 ↗</a>
-            <a className="hero__link" href="#meet-hs5">WATCH THE STORE SHOWCASE ↓</a>
+            <a className="btn btn--light" href="#menu">Browse menu</a>
+            <a className="hero__link" href="#meet-hs5">Watch the showcase</a>
           </div>
         </div>
-        <div className="hero__side-note">KOREAN CONVENIENCE STORE · EVERYDAY MOMENTS</div>
       </div>
-      <div className="hero__ticker"><span>FOOD · FINDS · FRIENDS · LITTLE MOMENTS ·</span><span>FOOD · FINDS · FRIENDS · LITTLE MOMENTS ·</span></div>
+      <div className="hero__ticker" aria-hidden="true">
+        <div className="hero__ticker-track">
+          {[0, 1].map(group => <span key={group}>Food · Finds · Friends · Little moments ·</span>)}
+        </div>
+      </div>
     </section>
   )
 }

@@ -18,21 +18,7 @@ export default function MeetHS5() {
           <p className="section-kicker">COME FIND YOUR MOMENT</p>
           <h2>Step inside<br/><em>HS5.</em></h2>
           <p>Watch the store showcase for a look at HS5 Korean Store.</p>
-          <div className="meet-hs5__clips" role="group" aria-label="Choose a store video">
-            {CLIPS.map((clip, index) => (
-              <button
-                type="button"
-                key={clip.file}
-                aria-pressed={activeClip === index}
-                aria-label={`Clip ${index + 1}, ${clip.duration}`}
-                aria-controls="hs5-showcase-player"
-                onClick={() => setActiveClip(index)}
-              >
-                Clip {index + 1} <span>{clip.duration}</span>
-              </button>
-            ))}
-          </div>
-          <a href="https://www.tiktok.com/@hs5koreanstore" target="_blank" rel="noreferrer">SEE MORE ON TIKTOK ↗</a>
+          <a href="https://www.tiktok.com/@hs5koreanstore" target="_blank" rel="noreferrer">See more on TikTok</a>
         </div>
         <div className="meet-hs5__video-wrap">
           <ShowcasePlayer
@@ -42,6 +28,11 @@ export default function MeetHS5() {
             muted={muted}
             onToggleMute={() => setMuted(current => !current)}
           />
+          <div className="meet-hs5__carousel" role="group" aria-label="Showcase video navigation">
+            <button type="button" aria-label="Previous video" aria-controls="hs5-showcase-player" onClick={() => setActiveClip(current => (current - 1 + CLIPS.length) % CLIPS.length)}><span aria-hidden="true" /></button>
+            <span aria-live="polite">{activeClip + 1} of {CLIPS.length} · {CLIPS[activeClip].duration}</span>
+            <button type="button" aria-label="Next video" aria-controls="hs5-showcase-player" onClick={() => setActiveClip(current => (current + 1) % CLIPS.length)}><span aria-hidden="true" /></button>
+          </div>
         </div>
       </div>
     </section>

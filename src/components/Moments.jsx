@@ -20,6 +20,6 @@ export default function Moments() {
         <div className="moment-tile__shade"/><div className="moment-tile__copy"><span>{m.text}</span><h3>{m.label}</h3></div>
       </article>)}
     </div>
-    <div className="moments__footer"><span>YOUR DAY, YOUR WAY. BUILD YOUR MOMENT.</span><a href="#discover">Explore the menu ↗</a></div>
+    <div className="moments__footer"><a href="#menu">Browse the menu</a></div>
   </section>
 }

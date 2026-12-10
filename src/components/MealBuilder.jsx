@@ -93,7 +93,7 @@ export default function MealBuilder() {
           {sides.length > 0 && <p>Sides · {sides.join(' and ')}</p>}
         </div>
         {meal && sides.length === SIDE_LIMIT && (
-          <div><p>Show this selection in-store and confirm availability.</p><a className="btn btn--primary" href="#visit">Visit HS5 ↗</a></div>
+          <div><p>Show this selection in-store and confirm availability.</p><a className="btn btn--primary" href="#visit">Visit HS5</a></div>
         )}
       </div>
     </section>

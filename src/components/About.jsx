@@ -5,7 +5,7 @@ export default function About() {
     <section id="story" className="about">
       <div className="about__inner">
         <div className="about__visual">
-          <span className="about__sun">✳</span>
+
           <div className="about__vertical">SMALL SHOP · BIG COMFORT</div>
           <div className="about__image-card">
             <div className="about__image-top"><span>HS5 DAILY GOODS</span><span>EST. WITH LOVE</span></div>
@@ -17,7 +17,7 @@ export default function About() {
           <p className="section-kicker">MORE THAN A QUICK STOP</p>
           <h2>Your everyday<br />Korean <em>corner.</em></h2>
           <p>HS5 Korean Store is a neighborhood stop for Korean-inspired food, snacks, and everyday finds. Whether you're stopping by for a quick bite or discovering something new, we're happy to have you here.</p>
-          <a href="#visit" className="about__link">Come say hello <span>↗</span></a>
+          <a href="#visit" className="about__link">Come say hello</a>
         </div>
       </div>
     </section>
