@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import './Hero.css'
 
-const PHOTOS = ['way.jpg', 'model1.jpg', 'model2.jpg', 'model3.jpg', 'model4.jpg', 'model5.jpg', 'model6.jpg']
-const SLIDE_DURATION = 5000
+const PHOTOS = ['hs5-friends.webp', 'hs5-shopping.webp', 'hs5-meal.webp']
+const SLIDE_DURATION = 9000
 
 export default function Hero() {
   const [activePhoto, setActivePhoto] = useState(0)

@@ -2,9 +2,9 @@ import { useRef, useState } from 'react'
 import './MeetHS5.css'
 
 const CLIPS = [
-  { file: 'hs5video.mp4', duration: '0:32' },
-  { file: 'hs5video2.mp4', duration: '0:43' },
-  { file: 'hs5video3.mp4', duration: '0:31' },
+  { file: 'hs5video.mp4', duration: '0:32', poster: 'hs5-friends.webp' },
+  { file: 'hs5video2.mp4', duration: '0:43', poster: 'hs5-shopping.webp' },
+  { file: 'hs5video3.mp4', duration: '0:31', poster: 'hs5-meal.webp' },
 ]
 
 export default function MeetHS5() {
@@ -20,6 +20,7 @@ export default function MeetHS5() {
           <p>Watch the store showcase for a look at HS5 Korean Store.</p>
           <a href="https://www.tiktok.com/@hs5koreanstore" target="_blank" rel="noreferrer">See more on TikTok</a>
         </div>
+        <img className="meet-hs5__storefront" src={`${import.meta.env.BASE_URL}images/storefront-exterior.webp`} alt="The orange HS5 Korean Store storefront" loading="lazy" />
         <div className="meet-hs5__video-wrap">
           <ShowcasePlayer
             key={activeClip}
@@ -80,7 +81,7 @@ function ShowcasePlayer({ clip, clipNumber, muted, onToggleMute }) {
         ref={videoRef}
         aria-label={`HS5 store showcase, clip ${clipNumber} of ${CLIPS.length}`}
         src={`${baseUrl}videos/${clip.file}`}
-        poster={`${baseUrl}images/storefront-exterior.webp`}
+        poster={`${baseUrl}images/${clip.poster}`}
         muted={muted}
         playsInline
         preload="none"

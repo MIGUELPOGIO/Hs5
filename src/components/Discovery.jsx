@@ -25,7 +25,12 @@ const ITEMS = [
   { id:'side5', name:'UMAMI · BITE · SIZZLE', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side2.jpg", detail:'Side-dish selections shown in the HS5 menu.' },
 ]
 const CATEGORIES = ['All','Meals','Rolls','Sides','Drinks']
-const FEATURED = ['glow2', 'roll3', 'chill12']
+const PREVIEW_GROUPS = [
+  { label: 'Featured', items: ['glow2', 'roll3', 'chill12'] },
+  { label: 'Meal combos', items: ['rush3', 'slow5', 'pause6'] },
+  { label: 'Rolls', items: ['roll1', 'roll2', 'roll3', 'roll4'] },
+  { label: 'Beverages', items: ['coffee', 'ice'] },
+]
 const PAGE_SIZE = 6
 
 export default function Discovery({ preview = false }) {
@@ -33,11 +38,12 @@ export default function Discovery({ preview = false }) {
   const [category,setCategory] = useState('All')
   const [selected,setSelected] = useState(null)
   const [page, setPage] = useState(0)
+  const [previewGroup, setPreviewGroup] = useState(0)
   const filtered = useMemo(() => ITEMS.filter(item =>
     (category === 'All' || item.category === category) &&
     `${item.name} ${item.type} ${item.category}`.toLowerCase().includes(search.trim().toLowerCase())
   ),[search,category])
-  const visible = preview ? FEATURED.map(id => ITEMS.find(item => item.id === id)) : filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
+  const visible = preview ? PREVIEW_GROUPS[previewGroup].items.map(id => ITEMS.find(item => item.id === id)) : filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
   const pageCount = Math.ceil(filtered.length / PAGE_SIZE)
 
   function updateSearch(value) {
@@ -61,6 +67,11 @@ export default function Discovery({ preview = false }) {
         {preview ? <h2>From the <em>menu</em></h2> : <h1>HS5 <em>menu</em></h1>}
         {preview && <a className="btn btn--primary" href="#menu">View full menu</a>}
       </div>
+      {preview && <div className="discovery__filters" role="group" aria-label="Browse featured menu categories">
+        {PREVIEW_GROUPS.map(({ label }, index) => (
+          <button type="button" key={label} aria-pressed={previewGroup === index} onClick={() => setPreviewGroup(index)}>{label}</button>
+        ))}
+      </div>}
       {!preview && <>
       <div className="discovery__toolbar">
         <label className="discovery__search">
@@ -73,7 +84,7 @@ export default function Discovery({ preview = false }) {
         {CATEGORIES.map(item=><button key={item} aria-pressed={category===item} onClick={()=>updateCategory(item)}>{item}</button>)}
       </div>
       </>}
-      {visible.length ? <div className="discovery__grid">
+      {visible.length ? <div className="discovery__grid" key={preview ? previewGroup : 'menu'}>
         {visible.map(item=><article className="find-card" key={item.id}>
           <div className="find-card__image"><img src={item.image} alt="" loading="lazy"/></div>
           <div className="find-card__details">

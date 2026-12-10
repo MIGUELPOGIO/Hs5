@@ -17,7 +17,7 @@ export default function About() {
           <p className="section-kicker">MORE THAN A QUICK STOP</p>
           <h2>Your everyday<br />Korean <em>corner.</em></h2>
           <p>HS5 Korean Store is a neighborhood stop for Korean-inspired food, snacks, and everyday finds. Whether you're stopping by for a quick bite or discovering something new, we're happy to have you here.</p>
-          <a href="#visit" className="about__link">Come say hello</a>
+          <a href="https://www.facebook.com/HS5koreanstore" target="_blank" rel="noreferrer" className="about__link">Follow HS5 on Facebook</a>
         </div>
       </div>
     </section>
