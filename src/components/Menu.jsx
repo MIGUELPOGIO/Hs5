@@ -1,12 +1,12 @@
 import './Menu.css'
 
 const ITEMS = [
-  { name: 'GLOW 2', number: '02', image: import.meta.env.BASE_URL + "images/glow2.webp", note: 'A bright, balanced meal set' },
-  { name: 'RUSH 3', number: '03', image: import.meta.env.BASE_URL + "images/rush3.webp", note: 'A little something for busy days' },
-  { name: 'SLOW 5', number: '05', image: import.meta.env.BASE_URL + "images/slow5.webp", note: 'Comfort food, Korean-style' },
+  { name: 'GLOW 2', number: '02', image: import.meta.env.BASE_URL + "images/balanced1.jpg", note: 'A bright, balanced meal set' },
+  { name: 'RUSH 3', number: '03', image: import.meta.env.BASE_URL + "images/balanced2.jpg", note: 'A little something for busy days' },
+  { name: 'SLOW 5', number: '05', image: import.meta.env.BASE_URL + "images/balanced3.jpg", note: 'Comfort food, Korean-style' },
   { name: 'HEAT 8', number: '08', image: import.meta.env.BASE_URL + "images/heat8.webp", note: 'A warm bowl with a kick' },
-  { name: 'LATE 11', number: '11', image: import.meta.env.BASE_URL + "images/late11.webp", note: 'Your late-day comfort pick' },
-  { name: 'BETWEEN 4', number: '04', image: import.meta.env.BASE_URL + "images/between4.webp", note: 'For the in-between cravings' },
+  { name: 'LATE 11', number: '11', image: import.meta.env.BASE_URL + "images/moment4.jpg", note: 'Your late-day comfort pick' },
+  { name: 'BETWEEN 4', number: '04', image: import.meta.env.BASE_URL + "images/moment2.jpg", note: 'For the in-between cravings' },
 ]
 
 export default function Menu() {

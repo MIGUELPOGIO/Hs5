@@ -2,24 +2,27 @@ import { useMemo, useState } from 'react'
 import './Discovery.css'
 
 const ITEMS = [
-  { id:'glow2', name:'GLOW 2', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/glow2.webp", detail:'Featured HS5 meal set.' },
-  { id:'rush3', name:'RUSH 3', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/rush3.webp", detail:'Featured HS5 meal set.' },
-  { id:'slow5', name:'SLOW 5', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/slow5.webp", detail:'Samgyeopsal meal set, shown with rice and two sides.' },
+  { id:'glow2', name:'GLOW 2', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/balanced1.jpg", detail:'Featured HS5 meal set.' },
+  { id:'rush3', name:'RUSH 3', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/balanced2.jpg", detail:'Featured HS5 meal set.' },
+  { id:'slow5', name:'SLOW 5', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/balanced3.jpg", detail:'Samgyeopsal meal set, shown with rice and two sides.' },
   { id:'heat8', name:'HEAT 8', type:'RICE BOWL', category:'Meals', image:import.meta.env.BASE_URL + "images/heat8.webp", detail:'A kimchi rice bowl topped with egg.' },
-  { id:'late11', name:'LATE 11', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/late11.webp", detail:'Japchae and Korean-style sides.' },
-  { id:'between4', name:'BETWEEN 4', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/between4.webp", detail:'Japchae and mandu with a choice of sides.' },
-  { id:'after7', name:'AFTER 7', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/moment-after7.webp", detail:'Soy / Warm. Promotional material lists this meal at ₱299.' , price:'₱299'},
+  { id:'late11', name:'LATE 11', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/moment4.jpg", detail:'Japchae and Korean-style sides.' },
+  { id:'between4', name:'BETWEEN 4', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/moment2.jpg", detail:'Japchae and mandu with a choice of sides.' },
+  { id:'after7', name:'AFTER 7', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/balanced4.jpg", detail:'Soy / Warm. Promotional material lists this meal at ₱299.' , price:'₱299'},
+  { id:'pause6', name:'PAUSE 6', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/moment3.jpg", detail:'Japchae and kimbap with your choice of two sides.', price:'₱299' },
+  { id:'fire9', name:'FIRE 9', type:'DAK-GALBI BOWL', category:'Meals', image:import.meta.env.BASE_URL + "images/fire9.jpg", detail:'Dak-galbi in a bowl.', price:'₱279' },
+  { id:'chill12', name:'CHILL 12', type:'COLD NOODLES', category:'Meals', image:import.meta.env.BASE_URL + "images/chill1.jpg", detail:'Cold noodles in an iced Korean broth.', price:'₱249' },
   { id:'roll1', name:'HAM KIMBAP', type:'ROLL 1 · GIMBAP', category:'Rolls', image:import.meta.env.BASE_URL + "images/roll1.jpg", detail:'Clean', price:'₱130' },
   { id:'roll2', name:'TUNA KIMBAP', type:'ROLL 2 · GIMBAP', category:'Rolls', image:import.meta.env.BASE_URL + "images/roll2.jpg", detail:'Ocean', price:'₱130' },
   { id:'roll3', name:'KIMCHI CHEESE KIMBAP', type:'ROLL 3 · GIMBAP', category:'Rolls', image:import.meta.env.BASE_URL + "images/roll3.jpg", detail:'Melt', price:'₱130' },
   { id:'roll4', name:'BULGOGI KIMBAP', type:'ROLL 4 · GIMBAP', category:'Rolls', image:import.meta.env.BASE_URL + "images/roll4.jpg", detail:'Rich', price:'₱130' },
   { id:'coffee', name:'DIY COFFEE CUP', type:'MAKE YOUR MOMENT', category:'Drinks', image:import.meta.env.BASE_URL + "images/coffee-cup.webp", detail:'DIY coffee cup. Promotional material lists ₱15.00 each.' , price:'₱15'},
   { id:'ice', name:'HS5 ICE CUPS', type:'ICE CUP', category:'Drinks', image:import.meta.env.BASE_URL + "images/ice.jpg", detail:'A cup of ice for your drink.', price:'₱25 each' },
-  { id:'side1', name:'KOREAN SIDE DISHES', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side-1.webp", detail:'A selection of Korean side dishes.' },
-  { id:'side2', name:'ON THE SIDE', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side-2.webp", detail:'Explore the HS5 side-dish selection.' },
-  { id:'side3', name:'FOLD · BUTTER · FRESH', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side-3.webp", detail:'Side-dish selections shown in the HS5 menu.' },
-  { id:'side4', name:'OCEAN FIRE · GOLD', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side-4.webp", detail:'Side-dish selections shown in the HS5 menu.' },
-  { id:'side5', name:'UMAMI · BITE · SIZZLE', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side-5.webp", detail:'Side-dish selections shown in the HS5 menu.' },
+  { id:'side1', name:'KOREAN SIDE DISHES', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/allsides.jpg", detail:'A selection of Korean side dishes.' },
+  { id:'side2', name:'ON THE SIDE', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side1.jpg", detail:'Explore the HS5 side-dish selection.' },
+  { id:'side3', name:'FOLD · BUTTER · FRESH', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side3.jpg", detail:'Side-dish selections shown in the HS5 menu.' },
+  { id:'side4', name:'OCEAN FIRE · GOLD · SWEET SOY', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side4.jpg", detail:'Anchovies, quail eggs, and sweet soy potatoes.' },
+  { id:'side5', name:'UMAMI · BITE · SIZZLE', type:'BANCHAN', category:'Sides', image:import.meta.env.BASE_URL + "images/side2.jpg", detail:'Side-dish selections shown in the HS5 menu.' },
 ]
 const CATEGORIES = ['All','Meals','Rolls','Sides','Drinks']
 

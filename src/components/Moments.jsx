@@ -1,11 +1,15 @@
 import './Moments.css'
 
 const moments = [
-  { image:import.meta.env.BASE_URL + "images/moment-slow5.webp", label:'SLOW 5', text:'Smoke / Ease' },
-  { image:import.meta.env.BASE_URL + "images/moment-rush3.webp", label:'RUSH 3', text:'Spice / Awake' },
-  { image:import.meta.env.BASE_URL + "images/moment-between4.webp", label:'BETWEEN 4', text:'Soft / Comfort' },
-  { image:import.meta.env.BASE_URL + "images/moment-late11.webp", label:'LATE 11', text:'Rich / Slow' },
-  { image:import.meta.env.BASE_URL + "images/moment-menu-lineup.webp", label:'THE MENU EDIT', text:'Find your moment' },
+  { image:import.meta.env.BASE_URL + "images/balanced3.jpg", label:'SLOW 5', text:'Smoke / Ease' },
+  { image:import.meta.env.BASE_URL + "images/balanced2.jpg", label:'RUSH 3', text:'Spice / Awake' },
+  { image:import.meta.env.BASE_URL + "images/moment2.jpg", label:'BETWEEN 4', text:'Soft / Comfort' },
+  { image:import.meta.env.BASE_URL + "images/moment4.jpg", label:'LATE 11', text:'Rich / Slow' },
+  { image:import.meta.env.BASE_URL + "images/allmoments.jpg", label:'THE MENU EDIT', text:'Find your moment' },
+  { image:import.meta.env.BASE_URL + "images/moment1.jpg", label:'SUMMER WITH HS5', text:'Between 4 / Pause 6 / Late 11' },
+  { image:import.meta.env.BASE_URL + "images/allchill.jpg", label:'POOLSIDE BOWLS', text:'Build 1 / Heat 8 / Chill 12' },
+  { image:import.meta.env.BASE_URL + "images/moment3.jpg", label:'PAUSE 6', text:'Clean / Balance' },
+  { image:import.meta.env.BASE_URL + "images/balanced4.jpg", label:'AFTER 7', text:'Soy / Warm' },
 ]
 export default function Moments() {
   return <section className="moments section" id="moments">
