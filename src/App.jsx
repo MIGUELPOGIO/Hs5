@@ -2,7 +2,7 @@ import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Discovery from './components/Discovery.jsx'
 import Moments from './components/Moments.jsx'
-import People from './components/People.jsx'
+import MealBuilder from './components/MealBuilder.jsx'
 import MeetHS5 from './components/MeetHS5.jsx'
 import About from './components/About.jsx'
 import Location from './components/Location.jsx'
@@ -16,7 +16,7 @@ export default function App() {
         <Hero />
         <Discovery />
         <Moments />
-        <People />
+        <MealBuilder />
         <MeetHS5 />
         <About />
         <Location />

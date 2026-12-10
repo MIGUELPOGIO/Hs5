@@ -4,6 +4,7 @@ import './Header.css'
 const LINKS = [
   { href: '#discover', label: 'Discover' },
   { href: '#moments', label: 'The HS5 edit' },
+  { href: '#build-your-meal', label: 'Build a meal' },
   { href: '#meet-hs5', label: 'Meet HS5' },
   { href: '#visit', label: 'Visit us' },
 ]
