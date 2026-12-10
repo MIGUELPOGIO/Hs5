@@ -11,7 +11,11 @@ export default function Footer() {
       </div>
       <div className="site-footer__bottom">
         <span>© {year} HS5 Korean Store</span>
-        <a href="https://www.tiktok.com/@hs5koreanstore" target="_blank" rel="noreferrer">@hs5koreanstore on TikTok ↗</a>
+        <nav className="site-footer__socials" aria-label="HS5 social media">
+          <a href="https://www.tiktok.com/@hs5koreanstore" target="_blank" rel="noreferrer">TikTok ↗</a>
+          <a href="https://www.facebook.com/HS5koreanstore" target="_blank" rel="noreferrer">Facebook ↗</a>
+          <a href="https://www.instagram.com/hs5koreanstore/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        </nav>
         <span>MADE WITH ♥</span>
       </div>
     </footer>

@@ -6,4 +6,5 @@
 .site-footer__back { color: var(--cream-2); font-size: .82rem; font-weight: 700; text-decoration: none; }
 .site-footer__bottom { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; border-top: 1px solid rgba(255,248,239,.2); padding-top: 18px; color: rgba(255,248,239,.55); font-size: .65rem; font-weight: 700; letter-spacing: .1em; }
 .site-footer__bottom a { color: var(--cream-2); text-decoration: none; }
+.site-footer__socials { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 @media(max-width:600px) { .site-footer { padding: 42px 20px 20px; } .site-footer__top { align-items: flex-start; flex-wrap: wrap; } .site-footer__top p { order: 3; width: 100%; } }
