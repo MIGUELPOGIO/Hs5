@@ -14,10 +14,10 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <MeetHS5 />
         <Discovery />
         <Moments />
         <MealBuilder />
-        <MeetHS5 />
         <About />
         <Location />
       </main>

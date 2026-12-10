@@ -35,7 +35,7 @@ export default function Hero() {
           <p>Good food. Little discoveries. A place to make an ordinary day feel a little more Korean.</p>
           <div className="hero__actions">
             <a className="btn btn--light" href="#discover">DISCOVER HS5 ↗</a>
-            <a className="hero__link" href="#visit">COME ON IN ↓</a>
+            <a className="hero__link" href="#meet-hs5">WATCH THE STORE SHOWCASE ↓</a>
           </div>
         </div>
         <div className="hero__side-note">KOREAN CONVENIENCE STORE · EVERYDAY MOMENTS</div>
