@@ -3,6 +3,7 @@
 .hero__image > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%; opacity:0; transition:opacity .75s ease; }
 .hero__image > img.is-active { opacity:1; }
 .hero__image > img[src$="/model2_clean.jpg"] { object-position:center 10%; }
+.hero__image > img[src$="/model3_clean.jpg"] { object-position:center 28%; }
 .hero__shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(35,15,7,.92),rgba(35,15,7,.7) 42%,transparent 86%); }
 .hero__content { position:absolute; left:clamp(28px,7vw,100px); top:50%; transform:translateY(-50%); max-width:650px; }
 .hero__eyebrow { font-size:.7rem; font-weight:800; letter-spacing:.2em; margin-bottom:24px; }
