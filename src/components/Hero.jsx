@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './Hero.css'
 
-const PHOTOS = ['hs5-friends.webp', 'hs5-shopping.webp', 'hs5-meal.webp']
+const PHOTOS = ['model4_clean.jpg', 'model1_clean.jpg', 'model2_clean.jpg', 'model3_clean.jpg']
 const SLIDE_DURATION = 9000
 
 export default function Hero() {
