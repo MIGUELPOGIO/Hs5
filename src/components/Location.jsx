@@ -1,8 +1,9 @@
 import './Location.css'
 
-const ADDRESS_QUERY = 'Congressional Rd, Burol Main, Dasmariñas, Cavite, Philippines'
-const MAPS_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_QUERY)}&output=embed`
-const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_QUERY)}`
+const STORE_DESTINATION = 'HS5 Korean Convenience Store, Congressional Rd, Dasmariñas, Cavite'
+const STORE_PLACE_ID = 'ChIJPwYfVQDVlzMRYDGM3w-99T8'
+const MAPS_EMBED_SRC = 'https://www.google.com/maps?cid=4608797669556236640&output=embed'
+const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(STORE_DESTINATION)}&destination_place_id=${STORE_PLACE_ID}`
 
 export default function Location() {
   return (
