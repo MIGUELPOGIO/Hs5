@@ -8,10 +8,47 @@ import MeetHS5 from './components/MeetHS5.jsx'
 import About from './components/About.jsx'
 import Location from './components/Location.jsx'
 import Footer from './components/Footer.jsx'
+import Order from './components/Order.jsx'
+import { summarizeOrder } from './order.js'
+
+const CART_KEY = 'hs5-order-v1'
+
+function readCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY))
+    return Array.isArray(saved) ? saved.filter(line => line && typeof line.id === 'string' &&
+      typeof line.name === 'string' && Number.isInteger(line.quantity) && line.quantity > 0 &&
+      (line.price === null || Number.isFinite(line.price) && line.price >= 0)) : []
+  } catch {
+    return []
+  }
+}
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
-  const view = ['#menu', '#build-your-meal', '#moments'].includes(hash) ? hash : '#top'
+  const [route, query] = hash.split('?')
+  const view = ['#menu', '#build-your-meal', '#moments', '#order'].includes(route) ? route : '#top'
+  const chosenMeal = new URLSearchParams(query).get('meal')
+  const [cart, setCart] = useState(readCart)
+  const [cartNotice, setCartNotice] = useState('')
+  const orderTotal = summarizeOrder(cart)
+
+  useEffect(() => {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)) } catch { /* Cart still works for this visit. */ }
+  }, [cart])
+
+  function addItem(item) {
+    setCart(current => current.some(line => line.id === item.id)
+      ? current.map(line => line.id === item.id ? { ...item, quantity: line.quantity + 1 } : line)
+      : [...current, { ...item, quantity: 1 }])
+    setCartNotice(item.name + ' added to your order.')
+  }
+
+  function setQuantity(id, quantity) {
+    setCart(current => quantity > 0
+      ? current.map(line => line.id === id ? { ...line, quantity } : line)
+      : current.filter(line => line.id !== id))
+  }
 
   useEffect(() => {
     function updateHash() { setHash(window.location.hash) }
@@ -20,20 +57,22 @@ export default function App() {
   }, [])
 
   useLayoutEffect(() => {
-    const target = document.getElementById(hash.slice(1) || 'top')
+    const target = document.getElementById(route.slice(1) || 'top')
     target?.scrollIntoView({ behavior: 'instant' })
-  }, [hash])
+  }, [route, chosenMeal])
 
   return (
     <div>
-      <Header view={view} />
+      <Header view={view} orderCount={orderTotal.count} />
+      <span className="order-announcement" role="status">{cartNotice} {orderTotal.count} items in your order.</span>
       <main>
-        {view === '#menu' && <Discovery />}
+        {view === '#menu' && <Discovery onAddItem={addItem} />}
         {view === '#moments' && <Moments />}
-        {view === '#build-your-meal' && <MealBuilder />}
+        {view === '#build-your-meal' && <MealBuilder key={chosenMeal} initialMealName={chosenMeal} onAddItem={addItem} />}
+        {view === '#order' && <Order lines={cart} total={orderTotal} onQuantityChange={setQuantity} />}
         {view === '#top' && <>
           <Hero />
-          <Discovery preview />
+          <Discovery preview onAddItem={addItem} />
           <MeetHS5 />
           <About />
           <Location />

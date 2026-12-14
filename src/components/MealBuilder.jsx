@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { formatPrice, MEAL_SET_PRICE, SIDES } from '../order.js'
 import './MealBuilder.css'
 
 const MEALS = [
@@ -11,21 +12,26 @@ const MEALS = [
   { base: 'Japchae', name: 'Late 11', main: 'Pan-fried meat', photo: 'moment4.jpg' },
 ]
 
-const SIDES = [
-  { photo: 'side1.jpg', items: ['Kimchi', 'Cucumber kimchi', 'Tofu'] },
-  { photo: 'side3.jpg', items: ['Egg roll', 'Corn', 'Bean sprouts'] },
-  { photo: 'side2.jpg', items: ['Fish cake', 'Sausage egg', 'Sausage stir-fry'] },
-  { photo: 'side4.jpg', items: ['Anchovies', 'Quail eggs', 'Sweet soy potatoes'] },
-]
-
 const SIDE_LIMIT = 2
 const imageUrl = photo => `${import.meta.env.BASE_URL}images/${photo}`
 
-export default function MealBuilder() {
-  const [base, setBase] = useState('Rice')
-  const [mealName, setMealName] = useState('')
+export default function MealBuilder({ onAddItem, initialMealName }) {
+  const initialMeal = MEALS.find(option => option.name.toUpperCase() === initialMealName)
+  const [base, setBase] = useState(initialMeal?.base ?? 'Rice')
+  const [mealName, setMealName] = useState(initialMeal?.name ?? '')
   const [sides, setSides] = useState([])
   const meal = MEALS.find(option => option.name === mealName)
+
+  function addMeal() {
+    const chosenSides = [...sides].sort()
+    onAddItem({
+      id: ['meal', meal.name, ...chosenSides].join('|'),
+      name: meal.name + ' · ' + meal.main,
+      detail: meal.base + ' with ' + chosenSides.join(' and '),
+      price: MEAL_SET_PRICE,
+    })
+    window.location.hash = 'order'
+  }
 
   function chooseBase(nextBase) {
     setBase(nextBase)
@@ -43,7 +49,7 @@ export default function MealBuilder() {
   return (
     <section id="build-your-meal" className="meal-builder section" aria-labelledby="meal-builder-title">
       <h2 id="meal-builder-title">Build your <em>meal.</em></h2>
-      <p>Pick a base and a meal set, then choose two sides.</p>
+      <p>Pick a base and main, then choose two included sides. {formatPrice(MEAL_SET_PRICE)} per set.</p>
 
       <fieldset className="meal-builder__base">
         <legend>Choose a base</legend>
@@ -93,7 +99,7 @@ export default function MealBuilder() {
           {sides.length > 0 && <p>Sides · {sides.join(' and ')}</p>}
         </div>
         {meal && sides.length === SIDE_LIMIT && (
-          <div><p>Show this selection in-store and confirm availability.</p><a className="btn btn--primary" href="#visit">Visit HS5</a></div>
+          <button type="button" className="btn btn--primary" onClick={addMeal}>Add meal · {formatPrice(MEAL_SET_PRICE)}</button>
         )}
       </div>
     </section>

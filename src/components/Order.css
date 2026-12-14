@@ -1,0 +1,26 @@
+.order-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.hs-order h1 { font-size:clamp(2.75rem,8vw,5rem); margin-bottom:28px; }
+.hs-order h1 em { color:var(--orange-dark); font-style:normal; }
+.hs-order h2 { font-size:1.2rem; margin-bottom:8px; }
+.hs-order__grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px; align-items:start; }
+.hs-order__panel { padding:clamp(16px,3vw,28px); border:1px solid var(--line); border-radius:16px; background:var(--cream-2); }
+.hs-order__items { list-style:none; padding:0; margin:0; }
+.hs-order__items li { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 12px; padding:14px 0; border-bottom:1px solid var(--line); }
+.hs-order__items li:first-child { padding-top:0; }
+.hs-order__items h2,.hs-order__items p { margin:0; overflow-wrap:anywhere; }
+.hs-order__items p,.hs-order__hint { color:var(--muted); font-size:.9rem; }
+.hs-order__quantity { display:flex; align-items:center; gap:8px; }
+.hs-order__quantity button { min-width:44px; min-height:44px; border:1px solid var(--line); border-radius:50%; color:var(--ink); background:transparent; }
+.hs-order__quantity button:disabled { opacity:.5; cursor:default; }
+.hs-order__remove { justify-self:end; min-height:44px; border:0; color:var(--orange-dark); background:transparent; text-decoration:underline; }
+.hs-order__totals div { display:flex; justify-content:space-between; gap:10px; font-weight:800; }
+.hs-order__totals dd { margin:0; }
+.hs-order__form,.hs-order__request { display:grid; gap:12px; }
+.hs-order__form label,.hs-order__request label { display:grid; gap:4px; font-weight:700; }
+.hs-order__form :is(input,select,textarea),.hs-order__request textarea { width:100%; min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--cream); color:var(--ink); font:inherit; font-weight:400; }
+.hs-order button.btn { border:1px solid transparent; }
+.hs-order button.btn--ghost { border-color:var(--line); }
+.hs-order__request { margin-top:16px; }
+.hs-order__actions { display:flex; flex-wrap:wrap; gap:8px; }
+.hs-order__request p { margin:0; }
+@media(max-width:720px) { .hs-order__grid { grid-template-columns:1fr; } }
