@@ -2,6 +2,12 @@
 
 A refreshed React + Vite website for HS5 Korean Store, using the store's supplied logo, storefront photo, meal photography and promotional campaign images.
 
+## Live demo
+
+[Open the live demo](https://miguelpogio.github.io/Hs5/)
+
+Browse the menu, customize a meal, and preview an order email. The preview opens a draft you can review before sending.
+
 ## Run on Windows
 
 1. Extract the ZIP so `package.json` is directly inside the `HS5-FRESH` folder.
