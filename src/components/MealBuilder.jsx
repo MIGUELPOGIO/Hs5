@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { formatPrice, MEAL_SET_PRICE, SIDES } from '../order.js'
+import { dosirakPrice, formatPrice, MEAL_SET_PRICE, PREMIUM_SIDES, SIDES, SIDE_SURCHARGE } from '../order.js'
 import './MealBuilder.css'
 
 const MEALS = [
@@ -7,20 +7,22 @@ const MEALS = [
   { base: 'Rice', name: 'Rush 3', main: 'Spicy stir-fried pork', photo: 'balanced2.jpg' },
   { base: 'Rice', name: 'Slow 5', main: 'Samgyeopsal', photo: 'balanced3.jpg' },
   { base: 'Rice', name: 'After 7', main: 'Bulgogi', photo: 'balanced4.jpg' },
+  { base: 'Rice', name: 'Build 1 Custom', main: 'Custom bowl', photo: 'allchill.jpg', sideLimit: 5 },
   { base: 'Japchae', name: 'Between 4', main: 'Mandu (dumplings)', photo: 'moment2.jpg' },
   { base: 'Japchae', name: 'Pause 6', main: 'Kimbap', photo: 'moment3.jpg' },
   { base: 'Japchae', name: 'Late 11', main: 'Pan-fried meat', photo: 'moment4.jpg' },
 ]
 
-const SIDE_LIMIT = 2
 const imageUrl = photo => `${import.meta.env.BASE_URL}images/${photo}`
 
 export default function MealBuilder({ onAddItem, initialMealName }) {
-  const initialMeal = MEALS.find(option => option.name.toUpperCase() === initialMealName)
+  const initialMeal = MEALS.find(option => option.name.toUpperCase() === initialMealName?.toUpperCase())
   const [base, setBase] = useState(initialMeal?.base ?? 'Rice')
   const [mealName, setMealName] = useState(initialMeal?.name ?? '')
   const [sides, setSides] = useState([])
   const meal = MEALS.find(option => option.name === mealName)
+  const sideLimit = meal?.sideLimit ?? 2
+  const price = meal?.sideLimit ? MEAL_SET_PRICE : dosirakPrice(sides)
 
   function addMeal() {
     const chosenSides = [...sides].sort()
@@ -28,7 +30,7 @@ export default function MealBuilder({ onAddItem, initialMealName }) {
       id: ['meal', meal.name, ...chosenSides].join('|'),
       name: meal.name + ' · ' + meal.main,
       detail: meal.base + ' with ' + chosenSides.join(' and '),
-      price: MEAL_SET_PRICE,
+      price,
     })
     window.location.hash = 'order'
   }
@@ -36,12 +38,13 @@ export default function MealBuilder({ onAddItem, initialMealName }) {
   function chooseBase(nextBase) {
     setBase(nextBase)
     setMealName('')
+    setSides([])
   }
 
   function toggleSide(side) {
     setSides(current => {
       if (current.includes(side)) return current.filter(item => item !== side)
-      if (current.length < SIDE_LIMIT) return [...current, side]
+      if (current.length < sideLimit) return [...current, side]
       return current
     })
   }
@@ -49,7 +52,7 @@ export default function MealBuilder({ onAddItem, initialMealName }) {
   return (
     <section id="build-your-meal" className="meal-builder section" aria-labelledby="meal-builder-title">
       <h2 id="meal-builder-title">Build your <em>meal.</em></h2>
-      <p>Pick a base and main, then choose two included sides. {formatPrice(MEAL_SET_PRICE)} per set.</p>
+      <p>Choose two sides with a dosirak or five with a Build 1 Custom bowl. Sets start at {formatPrice(MEAL_SET_PRICE)}.</p>
 
       <fieldset className="meal-builder__base">
         <legend>Choose a base</legend>
@@ -67,7 +70,10 @@ export default function MealBuilder({ onAddItem, initialMealName }) {
           {MEALS.filter(option => option.base === base).map(option => (
             <label className="meal-builder__card meal-builder__main" key={option.name}>
               <img src={imageUrl(option.photo)} alt="" loading="lazy" />
-              <span><input type="radio" name="meal-main" checked={mealName === option.name} onChange={() => setMealName(option.name)} /> {option.name}</span>
+              <span><input type="radio" name="meal-main" checked={mealName === option.name} onChange={() => {
+                setMealName(option.name)
+                setSides(current => current.slice(0, option.sideLimit ?? 2))
+              }} /> {option.name}</span>
               <small>{option.main}</small>
             </label>
           ))}
@@ -75,16 +81,16 @@ export default function MealBuilder({ onAddItem, initialMealName }) {
       </fieldset>
 
       <fieldset>
-        <legend>Choose two sides</legend>
-        <p aria-live="polite">{sides.length} of {SIDE_LIMIT} selected. {sides.length === SIDE_LIMIT && 'Uncheck a side to swap it.'}</p>
+        <legend>Choose {sideLimit} sides</legend>
+        <p aria-live="polite">{sides.length} of {sideLimit} selected. {sides.length === sideLimit && 'Uncheck a side to swap it.'}</p>
         <div className="meal-builder__grid">
           {SIDES.map(group => (
             <div className="meal-builder__card" key={group.photo}>
               <img src={imageUrl(group.photo)} alt="" loading="lazy" />
               {group.items.map(side => (
                 <label className="meal-builder__side" key={side}>
-                  <input type="checkbox" checked={sides.includes(side)} disabled={sides.length === SIDE_LIMIT && !sides.includes(side)} onChange={() => toggleSide(side)} />
-                  {side}
+                  <input type="checkbox" checked={sides.includes(side)} disabled={sides.length === sideLimit && !sides.includes(side)} onChange={() => toggleSide(side)} />
+                  {side}{!meal?.sideLimit && PREMIUM_SIDES.includes(side) && ` (+${formatPrice(SIDE_SURCHARGE)})`}
                 </label>
               ))}
             </div>
@@ -98,8 +104,8 @@ export default function MealBuilder({ onAddItem, initialMealName }) {
           <p>{meal ? `${meal.name} · ${meal.base} + ${meal.main}` : 'Choose a main to start your meal.'}</p>
           {sides.length > 0 && <p>Sides · {sides.join(' and ')}</p>}
         </div>
-        {meal && sides.length === SIDE_LIMIT && (
-          <button type="button" className="btn btn--primary" onClick={addMeal}>Add meal · {formatPrice(MEAL_SET_PRICE)}</button>
+        {meal && sides.length === sideLimit && (
+          <button type="button" className="btn btn--primary" onClick={addMeal}>Add meal · {formatPrice(price)}</button>
         )}
       </div>
     </section>

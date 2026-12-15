@@ -1,18 +1,21 @@
 import { useMemo, useState } from 'react'
-import { formatPrice, MEAL_SET_PRICE, SIDE_TUB_PRICE, SIDES } from '../order.js'
+import { formatPrice, KIMCHI_LARGE_PRICE, MEAL_SET_PRICE, sideTubId, SIDE_TUB_PRICES, SIDES } from '../order.js'
+import { NEW_MENU_ITEMS } from '../menuBoards.js'
+import MenuBoards from './MenuBoards.jsx'
 import './Discovery.css'
 
 const ITEMS = [
   { id:'glow2', name:'GLOW 2', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/balanced1.jpg", detail:'Korean BBQ chicken with rice and two sides.', price:MEAL_SET_PRICE, customizable:true },
   { id:'rush3', name:'RUSH 3', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/balanced2.jpg", detail:'Featured HS5 meal set.', price:MEAL_SET_PRICE, customizable:true },
   { id:'slow5', name:'SLOW 5', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/balanced3.jpg", detail:'Samgyeopsal with rice and two sides.', price:MEAL_SET_PRICE, customizable:true },
-  { id:'heat8', name:'HEAT 8', type:'RICE BOWL', category:'Meals', image:import.meta.env.BASE_URL + "images/heat8.webp", detail:'A kimchi rice bowl topped with egg.' },
+  { id:'heat8', name:'HEAT 8', type:'RICE BOWL', category:'Bowls', image:import.meta.env.BASE_URL + "images/heat8.webp", detail:'Kimchi fried rice in one bowl.', price:179 },
   { id:'late11', name:'LATE 11', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/moment4.jpg", detail:'Japchae and Korean-style sides.', price:MEAL_SET_PRICE, customizable:true },
   { id:'between4', name:'BETWEEN 4', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/moment2.jpg", detail:'Japchae and mandu with a choice of sides.', price:MEAL_SET_PRICE, customizable:true },
   { id:'after7', name:'AFTER 7', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/balanced4.jpg", detail:'Bulgogi with rice and two sides.', price:MEAL_SET_PRICE, customizable:true },
   { id:'pause6', name:'PAUSE 6', type:'MEAL SET', category:'Meals', image:import.meta.env.BASE_URL + "images/moment3.jpg", detail:'Japchae and kimbap with your choice of two sides.', price:MEAL_SET_PRICE, customizable:true },
-  { id:'fire9', name:'FIRE 9', type:'DAK-GALBI BOWL', category:'Meals', image:import.meta.env.BASE_URL + "images/fire9.jpg", detail:'Dak-galbi in a bowl.', price:279 },
-  { id:'chill12', name:'CHILL 12', type:'COLD NOODLES', category:'Meals', image:import.meta.env.BASE_URL + "images/chill1.jpg", detail:'Cold noodles in an iced Korean broth.', price:249 },
+  { id:'fire9', name:'FIRE 9', type:'DAK-GALBI BOWL', category:'Bowls', image:import.meta.env.BASE_URL + "images/fire9.jpg", detail:'Dak-galbi in a bowl.', price:279 },
+  { id:'chill12', name:'CHILL 12', type:'COLD NOODLES', category:'Bowls', image:import.meta.env.BASE_URL + "images/chill1.jpg", detail:'Cold noodles in an iced Korean broth.', price:249 },
+  ...NEW_MENU_ITEMS,
   { id:'roll1', name:'HAM KIMBAP', type:'ROLL 1 · GIMBAP', category:'Rolls', image:import.meta.env.BASE_URL + "images/roll1.jpg", detail:'Clean', price:130 },
   { id:'roll2', name:'TUNA KIMBAP', type:'ROLL 2 · GIMBAP', category:'Rolls', image:import.meta.env.BASE_URL + "images/roll2.jpg", detail:'Ocean', price:130 },
   { id:'roll3', name:'KIMCHI CHEESE KIMBAP', type:'ROLL 3 · GIMBAP', category:'Rolls', image:import.meta.env.BASE_URL + "images/roll3.jpg", detail:'Melt', price:130 },
@@ -20,14 +23,15 @@ const ITEMS = [
   { id:'coffee', name:'DIY COFFEE CUP', type:'MAKE YOUR MOMENT', category:'Drinks', image:import.meta.env.BASE_URL + "images/coffee-cup.webp", detail:'DIY coffee cup. Promotional material lists ₱15.00 each.' , price:15},
   { id:'ice', name:'HS5 ICE CUPS', type:'ICE CUP', category:'Drinks', image:import.meta.env.BASE_URL + "images/ice.jpg", detail:'A cup of ice for your drink.', price:25 },
   ...SIDES.flatMap(group => group.items.map(name => ({
-    id: 'tub-' + name.toLowerCase().replaceAll(' ', '-'),
-    name, type: 'SIDE TUB', category: 'Sides',
+    id: sideTubId(name),
+    name: name === 'Kimchi' ? 'Kimchi · 250 ml' : name, type: 'SIDE TUB', category: 'Sides',
     image: import.meta.env.BASE_URL + 'images/' + group.photo,
     detail: 'One tub of ' + name.toLowerCase() + '.',
-    price: SIDE_TUB_PRICE,
+    price: SIDE_TUB_PRICES[name],
   }))),
+  { id:'tub-kimchi-500', name:'Kimchi · 500 ml', type:'SIDE TUB', category:'Sides', image:import.meta.env.BASE_URL + 'images/side1.jpg', detail:'One 500 ml tub of kimchi.', price:KIMCHI_LARGE_PRICE },
 ]
-const CATEGORIES = ['All','Meals','Rolls','Sides','Drinks']
+const CATEGORIES = ['All','Meals','Bowls','Chicken','Rolls','Sides','Drinks']
 const PREVIEW_GROUPS = [
   { label: 'Bestsellers', items: ['after7', 'slow5', 'glow2'] },
   { label: 'Top sides', items: ['tub-kimchi', 'tub-fishcake', 'tub-marbled-potatoes'] },
@@ -36,6 +40,19 @@ const PREVIEW_GROUPS = [
   { label: 'Beverages', items: ['coffee', 'ice'] },
 ]
 const PAGE_SIZE = 6
+
+function MenuItemPhoto({ item, inDialog = false }) {
+  if (item.crop) {
+    const [x, y, width, height] = item.crop
+    return <div aria-hidden="true" className="find-card__image find-card__crop" style={{
+      backgroundImage: `url("${item.image}")`,
+      backgroundSize: `${750 / width * 100}% ${1061 / height * 100}%`,
+      backgroundPosition: `${x / (750 - width) * 100}% ${y / (1061 - height) * 100}%`,
+    }} />
+  }
+  const photo = <img src={item.image} alt="" loading="lazy" />
+  return inDialog ? photo : <div className="find-card__image">{photo}</div>
+}
 
 export default function Discovery({ preview = false, onAddItem }) {
   const [search,setSearch] = useState('')
@@ -98,10 +115,11 @@ export default function Discovery({ preview = false, onAddItem }) {
       <div className="discovery__filters" id="menu-filters" role="group" aria-label="Filter menu">
         {CATEGORIES.map(item=><button key={item} aria-pressed={category===item} onClick={()=>updateCategory(item)}>{item}</button>)}
       </div>
+      <MenuBoards category={category} compact />
       </>}
       {visible.length ? <div className="discovery__grid" key={preview ? previewGroup : 'menu'}>
         {visible.map(item=><article className="find-card" key={item.id}>
-          <div className="find-card__image"><img src={item.image} alt="" loading="lazy"/></div>
+          <MenuItemPhoto item={item} />
           <div className="find-card__details">
             <p>{item.category}</p><h3>{item.name}</h3>
             <span className="find-card__price">{item.price == null ? 'Price to confirm' : formatPrice(item.price)}{item.category === 'Sides' && ' / tub'}</span>
@@ -117,7 +135,7 @@ export default function Discovery({ preview = false, onAddItem }) {
       {selected && <div className="find-modal" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}>
         <div className="find-modal__panel" role="dialog" aria-modal="true" aria-labelledby="find-modal-title">
           <button className="find-modal__close" onClick={()=>setSelected(null)} aria-label="Close details">×</button>
-          <img src={selected.image} alt={selected.name}/>
+          <MenuItemPhoto item={selected} inDialog />
           <div className="find-modal__copy">
             <p className="section-kicker">{selected.category} / {selected.type}</p>
             <h3 id="find-modal-title">{selected.name}</h3>

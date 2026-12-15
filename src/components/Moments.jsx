@@ -1,4 +1,5 @@
 import './Moments.css'
+import MenuBoards from './MenuBoards.jsx'
 
 const moments = [
   { image:import.meta.env.BASE_URL + "images/balanced3.jpg", label:'SLOW 5', text:'Smoke / Ease' },
@@ -14,6 +15,7 @@ const moments = [
 export default function Moments() {
   return <section className="moments section" id="moments">
     <div className="moments__heading"><div><p className="section-kicker">BUILD YOUR MOMENT™</p><h2>Little moments.<br/><em>Big cravings.</em></h2></div><p>Take a closer look at the meals and little rituals that make a visit to HS5 feel like your own.</p></div>
+    <MenuBoards />
     <div className="moments__grid">
       {moments.map((m,i)=><article className={`moment-tile moment-tile--${i+1}`} key={m.label}>
         <img src={m.image} alt={`${m.label} HS5 food campaign`} loading="lazy"/>

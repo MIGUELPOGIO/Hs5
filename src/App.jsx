@@ -9,16 +9,29 @@ import About from './components/About.jsx'
 import Location from './components/Location.jsx'
 import Footer from './components/Footer.jsx'
 import Order from './components/Order.jsx'
-import { summarizeOrder } from './order.js'
+import { dosirakPrice, sideTubId, SIDE_TUB_PRICES, summarizeOrder } from './order.js'
 
 const CART_KEY = 'hs5-order-v1'
+const currentTubPrices = new Map(Object.entries(SIDE_TUB_PRICES).map(([name, price]) => [sideTubId(name), price]))
+
+function refreshCartPrice(line) {
+  if (line.id === 'heat8') return { ...line, price: 179 }
+  if (line.id.startsWith('meal|') && !line.id.startsWith('meal|Build 1')) {
+    return { ...line, price: dosirakPrice(line.id.split('|').slice(2)) }
+  }
+  const price = currentTubPrices.get(line.id)
+  if (price === undefined) return line
+  return line.id === 'tub-kimchi'
+    ? { ...line, name: 'Kimchi · 250 ml', price }
+    : { ...line, price }
+}
 
 function readCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(CART_KEY))
     return Array.isArray(saved) ? saved.filter(line => line && typeof line.id === 'string' &&
       typeof line.name === 'string' && Number.isInteger(line.quantity) && line.quantity > 0 &&
-      (line.price === null || Number.isFinite(line.price) && line.price >= 0)) : []
+      (line.price === null || Number.isFinite(line.price) && line.price >= 0)).map(refreshCartPrice) : []
   } catch {
     return []
   }

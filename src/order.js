@@ -1,5 +1,13 @@
 export const MEAL_SET_PRICE = 299
-export const SIDE_TUB_PRICE = 60
+export const SIDE_TUB_PRICES = {
+  Kimchi: 70, 'Cucumber kimchi': 85, Tofu: 70, 'Egg roll': 130, Corn: 100, 'Bean sprouts': 80,
+  Fishcake: 120, 'Sausage egg': 120, 'Sausage stir-fry': 150, Anchovies: 130, 'Quail eggs': 120, 'Marbled potatoes': 85,
+}
+export const KIMCHI_LARGE_PRICE = 140
+export const PREMIUM_SIDES = ['Egg roll', 'Sausage stir-fry', 'Quail eggs']
+export const SIDE_SURCHARGE = 20
+export const sideTubId = name => 'tub-' + name.toLowerCase().replaceAll(' ', '-')
+export const dosirakPrice = sides => MEAL_SET_PRICE + sides.filter(side => PREMIUM_SIDES.includes(side)).length * SIDE_SURCHARGE
 export const ORDER_EMAIL = 'hs5koreanstore@gmail.com'
 export const SIDES = [
   { photo: 'side1.jpg', items: ['Kimchi', 'Cucumber kimchi', 'Tofu'] },
