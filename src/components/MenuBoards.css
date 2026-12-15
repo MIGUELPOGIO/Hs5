@@ -7,5 +7,4 @@
 .menu-boards__grid span { display:grid; padding:10px 12px; }
 .menu-boards__grid small { color:var(--muted); }
 .find-card__crop { background-color:#fff; background-repeat:no-repeat; }
-.find-modal__panel > .find-card__crop { min-height:250px; }
 @media(max-width:600px) { .menu-boards__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }

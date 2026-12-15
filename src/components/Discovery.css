@@ -26,10 +26,10 @@
 .discovery__pagination button:disabled { opacity:.5; cursor:default; }
 .discovery__empty { display:grid; justify-items:center; gap:10px; padding:32px 16px; border:1px dashed var(--line); text-align:center; }
 .find-modal { position:fixed; z-index:100; inset:0; display:grid; place-items:center; padding:22px; background:rgba(28,16,11,.68); backdrop-filter:blur(5px); }
-.find-modal__panel { position:relative; display:grid; grid-template-columns:1fr 1fr; width:min(780px,100%); overflow:hidden; border-radius:8px; background:var(--cream-2); box-shadow:0 25px 80px rgba(0,0,0,.25); }
-.find-modal__panel > img { width:100%; height:100%; min-height:330px; object-fit:cover; }
-.find-modal__copy { align-self:center; padding:clamp(24px,5vw,48px); }
-.find-modal__copy h3 { margin:12px 0; font-size:clamp(2.5rem,5vw,4rem); }
+.find-modal__panel { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); width:min(780px,100%); max-height:calc(100dvh - 44px); overflow:auto; border-radius:8px; background:var(--cream-2); box-shadow:0 25px 80px rgba(0,0,0,.25); }
+.find-modal__panel > :is(img,.find-card__crop) { width:100%; height:auto; min-width:0; aspect-ratio:1.35; align-self:center; object-fit:cover; }
+.find-modal__copy { min-width:0; align-self:center; padding:38px clamp(20px,4vw,32px) 24px; }
+.find-modal__copy h3 { margin:8px 0 12px; font-size:clamp(1.6rem,3.8vw,2.65rem); overflow-wrap:anywhere; }
 .find-modal__copy > p:not(.section-kicker) { color:var(--muted); line-height:1.8; }
 .find-modal__close { position:absolute; z-index:2; top:12px; right:12px; display:grid; place-items:center; width:38px; height:38px; border:0; border-radius:50%; color:var(--ink); background:var(--cream-2); font-size:1.5rem; }
 .find-modal__note { color:var(--muted); font-size:.78rem; }
@@ -40,6 +40,7 @@
   .discovery--preview .find-card { flex:0 0 min(68%,230px); scroll-snap-align:start; }
 }
 @media(max-width:520px) {
-  .find-modal__panel { grid-template-columns:1fr; max-height:90vh; overflow-y:auto; }
-  .find-modal__panel > img { height:230px; min-height:0; }
+  .find-modal__panel { grid-template-columns:minmax(0,1fr); }
+  .find-modal__panel > :is(img,.find-card__crop) { aspect-ratio:1.65; }
+  .find-modal__copy { padding:18px 20px 22px; }
 }
