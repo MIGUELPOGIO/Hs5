@@ -53,6 +53,7 @@ export default function MealBuilder({ onAddItem, initialMealName }) {
     <section id="build-your-meal" className="meal-builder section" aria-labelledby="meal-builder-title">
       <h2 id="meal-builder-title">Build your <em>meal.</em></h2>
       <p>Choose two sides with a dosirak or five with a Build 1 Custom bowl. Sets start at {formatPrice(MEAL_SET_PRICE)}.</p>
+      <a className="meal-builder__new-link" href="#menu?collection=new">Browse new items on the full menu</a>
 
       <fieldset className="meal-builder__base">
         <legend>Choose a base</legend>
@@ -74,7 +75,7 @@ export default function MealBuilder({ onAddItem, initialMealName }) {
                 setMealName(option.name)
                 setSides(current => current.slice(0, option.sideLimit ?? 2))
               }} /> {option.name}</span>
-              <small>{option.main}</small>
+              <small>{option.main} {option.sideLimit === 5 && <b className="menu-new-label">New</b>}</small>
             </label>
           ))}
         </div>

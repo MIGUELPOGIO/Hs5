@@ -31,9 +31,12 @@ const ITEMS = [
   }))),
   { id:'tub-kimchi-500', name:'Kimchi · 500 ml', type:'SIDE TUB', category:'Sides', image:import.meta.env.BASE_URL + 'images/side1.jpg', detail:'One 500 ml tub of kimchi.', price:KIMCHI_LARGE_PRICE },
 ]
-const CATEGORIES = ['All','Meals','Bowls','Chicken','Rolls','Sides','Drinks']
+const NEW_COLLECTION = 'New at HS5'
+const NEW_ITEM_IDS = new Set(NEW_MENU_ITEMS.map(item => item.id))
+const CATEGORIES = ['All', NEW_COLLECTION, 'Meals','Bowls','Chicken','Rolls','Sides','Drinks']
 const PREVIEW_GROUPS = [
   { label: 'Bestsellers', items: ['after7', 'slow5', 'glow2'] },
+  { label: NEW_COLLECTION, items: ['crunch2', 'build1-classic', 'tteokbokki-cheese-small'] },
   { label: 'Top sides', items: ['tub-kimchi', 'tub-fishcake', 'tub-marbled-potatoes'] },
   { label: 'Meal combos', items: ['rush3', 'slow5', 'pause6'] },
   { label: 'Rolls', items: ['roll1', 'roll2', 'roll3', 'roll4'] },
@@ -56,12 +59,16 @@ function MenuItemPhoto({ item, inDialog = false }) {
 
 export default function Discovery({ preview = false, onAddItem }) {
   const [search,setSearch] = useState('')
-  const [category,setCategory] = useState('All')
+  const [category,setCategory] = useState(() =>
+    !preview && new URLSearchParams(window.location.hash.split('?')[1]).get('collection') === 'new'
+      ? NEW_COLLECTION
+      : 'All'
+  )
   const [selected,setSelected] = useState(null)
   const [page, setPage] = useState(0)
   const [previewGroup, setPreviewGroup] = useState(0)
   const filtered = useMemo(() => ITEMS.filter(item =>
-    (category === 'All' || item.category === category) &&
+    (category === 'All' || (category === NEW_COLLECTION ? NEW_ITEM_IDS.has(item.id) : item.category === category)) &&
     `${item.name} ${item.type} ${item.category} ${item.detail}`.toLowerCase().includes(search.trim().toLowerCase())
   ),[search,category])
   const visible = preview ? PREVIEW_GROUPS[previewGroup].items.map(id => ITEMS.find(item => item.id === id)) : filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
@@ -97,7 +104,9 @@ export default function Discovery({ preview = false, onAddItem }) {
     <section className={`discovery section${preview ? ' discovery--preview' : ''}`} id={preview ? 'discover' : 'menu'}>
       <div className="discovery__heading">
         {preview ? <h2>From the <em>menu</em></h2> : <h1>HS5 <em>menu</em></h1>}
-        {preview && <a className="btn btn--primary" href="#menu">View full menu</a>}
+        {preview && (PREVIEW_GROUPS[previewGroup].label === NEW_COLLECTION
+          ? <a className="btn btn--primary" href="#menu?collection=new">See all new items</a>
+          : <a className="btn btn--primary" href="#menu">View full menu</a>)}
       </div>
       {preview && <div className="discovery__filters" role="group" aria-label="Browse featured menu categories">
         {PREVIEW_GROUPS.map(({ label }, index) => (
@@ -121,7 +130,11 @@ export default function Discovery({ preview = false, onAddItem }) {
         {visible.map(item=><article className="find-card" key={item.id}>
           <MenuItemPhoto item={item} />
           <div className="find-card__details">
-            <p>{item.category}</p><h3>{item.name}</h3>
+            <div className="find-card__meta">
+              <p>{item.category}</p>
+              {NEW_ITEM_IDS.has(item.id) && <span className="menu-new-label">New</span>}
+            </div>
+            <h3>{item.name}</h3>
             <span className="find-card__price">{item.price == null ? 'Price to confirm' : formatPrice(item.price)}{item.category === 'Sides' && ' / tub'}</span>
             <button className="find-card__open" type="button" onClick={()=>setSelected(item)} aria-label={`View details for ${item.name}`}>View details</button>
           </div>
