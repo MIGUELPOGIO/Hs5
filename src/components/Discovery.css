@@ -35,6 +35,7 @@
 .find-modal__actions strong { color:var(--ink); font-size:1.125rem; }
 .find-modal__actions .btn { white-space:normal; }
 @media(min-width:521px) {
+  .find-modal__panel { width:min(860px,100%); }
   .find-modal__copy { display:flex; flex-direction:column; overflow:hidden; padding:0; }
   .find-modal__description { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior-y:contain; padding:46px clamp(16px,3vw,28px) 8px; }
   .find-modal__actions { flex:0 0 auto; justify-content:space-between; border-top:1px solid var(--line); padding:12px clamp(16px,3vw,28px); background:var(--cream-2); }
