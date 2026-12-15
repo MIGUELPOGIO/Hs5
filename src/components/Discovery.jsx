@@ -150,13 +150,17 @@ export default function Discovery({ preview = false, onAddItem }) {
           <button className="find-modal__close" onClick={()=>setSelected(null)} aria-label="Close details">×</button>
           <MenuItemPhoto item={selected} inDialog />
           <div className="find-modal__copy">
-            <p className="section-kicker">{selected.category} / {selected.type}</p>
-            <h3 id="find-modal-title">{selected.name}</h3>
-            <p>{selected.detail}</p>
-            <p><strong>{selected.price == null ? 'Price to confirm with HS5' : formatPrice(selected.price)}</strong></p>
-            {selected.customizable
-              ? <a className="btn btn--primary" href={'#build-your-meal?meal=' + encodeURIComponent(selected.name)} onClick={()=>setSelected(null)}>Choose sides</a>
-              : <button type="button" className="btn btn--primary" onClick={addSelected}>Add to order</button>}
+            <div className="find-modal__description">
+              <p className="section-kicker">{selected.category} / {selected.type}</p>
+              <h3 id="find-modal-title">{selected.name}</h3>
+              <p>{selected.detail}</p>
+            </div>
+            <div className="find-modal__actions">
+              <strong>{selected.price == null ? 'Price to confirm with HS5' : formatPrice(selected.price)}</strong>
+              {selected.customizable
+                ? <a className="btn btn--primary" href={'#build-your-meal?meal=' + encodeURIComponent(selected.name)} onClick={()=>setSelected(null)}>Choose sides</a>
+                : <button type="button" className="btn btn--primary" onClick={addSelected}>Add to order</button>}
+            </div>
           </div>
         </div>
       </div>}
